@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b242c">
+<title>东莞 · 旗山莞水新中轴 | 城市沙盘</title>
+<style>
+:root{--white:#f7fbf7;--secondary:#bdd0d2;--jade:#96f2d1;--amber:#f9cf93;--glass:rgba(8,27,37,.84);--edge:rgba(234,250,255,.19);--serif:"Songti SC","SimSun","STSong","Source Han Serif SC",serif;--num:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;color:var(--white);font:14px/1.5 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;background:#18333b;user-select:none}
+button,a,input{font:inherit;color:inherit}a{color:var(--jade);text-decoration:none}button{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;padding:0;gap:7px;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #abf6d7;outline-offset:3px}button:hover{color:var(--jade)}button:active{transform:scale(.977)}
+button,.surface,.choice,.pin{transition:background .2s,color .2s,box-shadow .24s}input{border:none;background:none;padding:0;outline:0}input::placeholder{color:#d1dede}svg{display:block;flex-shrink:0}.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.63;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#map{width:100%;height:100%;display:block;outline:0;position:absolute;inset:0;touch-action:none}
+#map.hand{cursor:pointer}
+#interface,#tags{position:absolute;inset:0;pointer-events:none}
+#interface>*,#tags>*{pointer-events:auto}
+#interface{z-index:3}
+#interface:before,#interface:after{content:"";position:absolute;inset:0 0 auto 0;z-index:-1;height:185px;background:linear-gradient(180deg,#081d2da1,#10283840 54%,transparent);pointer-events:none}
+#interface:after{inset:auto 0 0;height:146px;background:linear-gradient(0deg,#081e2dcc,transparent)}
+body.clean #interface,body.clean #tags{display:none}
+.surface{background:var(--glass);backdrop-filter:blur(19px) saturate(1.13);border:1px solid var(--edge);box-shadow:0 10px 32px #03151e29,0 2px 6px #06121c14;border-radius:14px}
+#brand{position:absolute;top:30px;left:33px;color:white;display:flex;align-items:center;gap:15px;text-shadow:0 2px 10px #081d26aa;pointer-events:none}
+.mark{height:58px;width:51px;filter:drop-shadow(0 1px 5px #07242855)}
+#brand h1{font-weight:600;font-size:clamp(19px,1.73vw,31px);letter-spacing:.092em;margin:0;line-height:1.33}
+.en{font:500 10px/1.38 var(--num);letter-spacing:.205em;text-transform:uppercase;color:var(--jade)}
+#brand .en{color:#e1eeed;margin-top:6px;letter-spacing:.25em}
+#top{position:absolute;top:31px;right:33px;display:flex;align-items:center;gap:10px;height:47px}
+#switch,.tool,.search{border-radius:12px;height:47px}
+#switch{display:flex;align-items:center;padding:4px;gap:2px}
+#switch button{white-space:nowrap;padding:0 13px;height:37px;border-radius:8px;font-size:13px;letter-spacing:.03em}
+#switch button[aria-pressed=true]{background:#f1f4e9;color:#142f35;font-weight:600;box-shadow:0 2px 8px #00151e33}
+#switch #night[aria-pressed=true]{background:#c2f6e4}
+.tool{padding:0 16px;gap:9px;font-size:13px;white-space:nowrap}
+.tool[aria-expanded=true]{border-color:var(--jade);color:var(--jade)}
+.search{padding:0 13px;display:flex;align-items:center;gap:11px;width:220px}
+.search .ico{color:var(--jade)}
+#query{width:100%;min-width:0;font-size:13px}
+#query:focus{outline:0}
+kbd{border:1px solid #d6ece342;color:#cad8d8;border-radius:4px;min-width:20px;text-align:center;font:12px/20px var(--num)}
+#searchBox{position:relative}#suggest{position:absolute;left:0;top:56px;width:294px;padding:10px;max-height:min(555px,68vh);overflow:auto}
+.kicker{font-size:11px;letter-spacing:.12em;color:var(--secondary);display:flex;justify-content:space-between;align-items:center;margin:5px 9px 9px}
+.option{display:flex;width:100%;justify-content:flex-start;padding:10px 9px;border-radius:8px;text-align:left;gap:12px;font-size:14px}
+.option span:first-child,.number{color:var(--jade);font:500 12px var(--num)}
+.option span:last-child{margin-left:auto;color:var(--secondary);font-size:11px}
+.option:hover,.option.hit,.choice:hover{background:#dceffa1a}
+.faint{color:var(--secondary);font-size:12px}#controls{position:absolute;right:32px;top:50%;transform:translateY(-44%);display:flex;flex-direction:column;align-items:center;gap:13px}
+#north{width:53px;height:53px;border-radius:50%;position:relative}
+#arrow{position:absolute;inset:1px;transform-origin:50% 50%}
+#zoom{display:flex;flex-direction:column;width:44px;padding:2px}
+#zoom button{width:38px;height:42px}
+#zoom button+button{border-top:1px solid var(--edge)}
+#layerPanel{position:absolute;top:90px;right:32px;width:211px;padding:15px 11px;max-height:calc(100vh - 201px);overflow:auto;z-index:6}
+.choice{width:100%;height:37px;display:flex;justify-content:space-between;border-radius:7px;padding:0 10px;font-size:13px}
+.check{height:16px;width:28px;border-radius:22px;background:#65808a;position:relative}
+.check:after{content:"";display:block;height:10px;width:10px;background:#dce7e7;border-radius:50%;position:absolute;left:3px;top:3px;transition:transform .15s}
+.choice[aria-pressed=true] .check{background:var(--jade)}
+.choice[aria-pressed=true] .check:after{background:#0e3336;transform:translateX(12px)}
+.sep{width:100%;border-top:1px solid var(--edge);margin:9px 0}
+#dock{position:absolute;bottom:45px;left:32px;display:flex;align-items:stretch;padding:6px;gap:3px;max-width:calc(100vw - 64px);border-radius:16px}
+.view{border-radius:11px;text-align:left;display:flex;position:relative;gap:10px;align-items:center;min-width:121px;padding:11px 16px 12px 12px;line-height:1.58}
+.view svg{width:43px;height:35px;stroke:#c4d4d6;fill:none;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.view:hover{background:#bfd3d516}
+.view b{display:block;font-size:14px;font-weight:550;letter-spacing:.035em;white-space:nowrap}
+.view em{font:500 10px var(--num);display:block;text-transform:uppercase;letter-spacing:.15em;color:#9fb8bf;margin:0 0 2px}
+.view.active{background:#b5f7df1e;color:var(--jade);box-shadow:inset 0 0 0 1px #9df6d453}
+.view.active em{color:#aeecda}.view.active svg{stroke:var(--jade)}
+#movie{position:absolute;right:32px;bottom:45px;width:360px;min-height:72px;border-radius:15px;padding:13px 18px}
+#movieHead{display:flex;align-items:center;gap:10px}
+#movieTitle{font-size:14px;font-weight:600;letter-spacing:.08em}
+#movie .en{font-size:9px;letter-spacing:.14em;}
+#clock{margin-left:auto;font:12px var(--num);color:var(--jade);font-variant-numeric:tabular-nums}
+#timeline{display:block;cursor:pointer;width:100%;margin:9px 0 0;accent-color:var(--jade);height:11px;background:transparent;appearance:none}
+#timeline::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,#95f4d6 var(--prog),#cae0e552 var(--prog))}
+#timeline::-webkit-slider-thumb{height:9px;width:9px;appearance:none;border-radius:50%;background:white;margin-top:-3px}
+#play .ico{width:16px;height:16px}
+footer{position:absolute;left:35px;right:33px;bottom:13px;display:flex;align-items:center;gap:12px;font-size:11px;color:#f3faf9;text-shadow:0 1px 3px #08141c,0 1px 10px #061720bf}
+footer i{height:3px;width:3px;border-radius:50%;background:currentColor;opacity:.7}
+#scale{position:relative;border:1px solid white;border-top:none;height:5px;margin-top:6px;width:72px}
+#scale b{position:absolute;font:11px var(--num);top:-13px;width:100%;text-align:center;white-space:nowrap}
+footer .push{margin-left:auto}footer button{font-size:11px;gap:5px;text-shadow:inherit}footer .ico{width:14px;height:14px}
+#tip{position:absolute;right:34px;bottom:50px;color:#fcffff;font-size:12px;text-shadow:0 1px 6px #081c2e;pointer-events:none;display:flex;gap:18px;align-items:center;letter-spacing:.035em}
+#tip>span{display:flex;align-items:center;gap:7px}
+#tip .ico{stroke-width:1.55}.pin{position:absolute;will-change:transform;top:0;left:0;display:flex;align-items:center;flex-direction:column;gap:0;white-space:nowrap}
+.pin b{font:500 12px/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#fff;letter-spacing:.03em;background:#0b2339d6;border:1px solid #ffffff59;backdrop-filter:blur(5px);box-shadow:0 2px 9px #03152330;padding:5px 10px;border-radius:6px}
+.pin:after{content:"";width:5px;height:5px;background:var(--jade);border-radius:50%;box-shadow:0 0 0 2px #103137ae}
+.pin i{height:16px;width:1px;background:linear-gradient(#fff,#a5f7d6)}
+.pin.focus b,.pin:hover b{background:#bffbe4;color:#0b272e;border-color:#edfff9}
+.pin.place b{color:#e0ffe9;background:#153d3dcf}.pin.place:after{background:#ffd893}
+#file{position:absolute;right:28px;top:95px;width:366px;max-height:calc(100vh - 146px);overflow:auto;border-radius:18px;background:rgba(9,28,39,.95);z-index:5}
+.fileHead{display:flex;align-items:center;padding:18px 19px 12px;gap:10px;justify-content:space-between}
+.fileHead strong{font-weight:600;font-size:20px;letter-spacing:.05em;display:block;margin-top:5px}
+.close{width:32px;height:32px;flex-shrink:0;border:1px solid var(--edge);border-radius:50%}
+#file main{padding:0 19px 20px}
+.fileMeta{display:flex;justify-content:space-between;font-size:12px;color:#c3d3d9;margin:0 0 13px;gap:8px}
+.fileMeta span:last-child{white-space:nowrap}
+.fileBody p,#help p{font-size:13px;line-height:1.84;color:#d6e4e6;margin:12px 0;user-select:text}
+.fileBody .small,#help .small{font-size:11px;color:#b2c6ce;line-height:1.65}
+#photo{width:100%;height:196px;display:block;background:#07151c;border-radius:8px;position:relative;overflow:hidden;cursor:zoom-in}
+#photo img,#lightview img{width:100%;height:100%;object-fit:contain}
+#photo .ico{position:absolute;right:9px;bottom:9px;filter:drop-shadow(0 1px 4px #000)}
+.thumbs{display:flex;gap:7px;margin:9px 0}
+.thumbs button{width:46px;height:36px;overflow:hidden;border-radius:5px;border:1px solid transparent}
+.thumbs button.on{border-color:var(--jade)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs span{margin:auto 0 auto auto;color:#c9dce0}
+#credit{color:#c4d9de;font-size:11px;user-select:text}
+.pill{font-size:12px;line-height:1.2;display:inline-flex;padding:8px 11px;align-items:center;border-radius:7px;background:#c1dfde14}
+#tabRow{display:flex;padding:3px;background:#071a23;margin:0 0 13px;border:1px solid #bed6ed16;border-radius:10px}
+#tabRow button{font-size:12px;flex:1;padding:7px 3px;border-radius:7px}
+#tabRow button.on{background:#34686366;color:var(--jade)}
+#pattern{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swatch{overflow:hidden;background:#34515c55;border-radius:9px}
+.swatch img{width:100%;height:77px;object-fit:cover;display:block}
+.swatch div{padding:8px 10px;line-height:1.65;font-size:12px}
+.swatch div span{display:block;font-size:11px;color:#bfcfd6}
+.status{display:flex;align-items:flex-start;gap:8px;border:1px solid #f5cb8f2e;background:#f9c9820d;color:#f8d6a6;border-radius:8px;padding:9px 12px;font-size:12px;margin:13px 0 0;line-height:1.7}
+.infoList{color:#b3cbd3;font-size:12px;margin:9px 0 15px}
+.infoList p{margin:6px 0;overflow-wrap:anywhere;font-size:12px}
+#curtain{position:absolute;inset:0;background:#031925bf;display:flex;align-items:center;justify-content:center;z-index:10;backdrop-filter:blur(8px)}
+#help,#lightview{max-width:min(560px,92vw);width:100%;max-height:88vh;overflow:auto;padding:25px 27px}
+#lightview{max-width:88vw;text-align:center;position:relative;padding:14px 19px}
+#lightview img{height:calc(87vh - 93px)}
+#lightview .close{position:absolute;top:20px;right:24px;background:#061a22ae}
+#lightview p{font-size:13px;margin:7px auto}
+#help .fileHead{padding:0 0 8px}
+kbd+span{margin-left:7px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+td{padding:8px 0;border-bottom:1px solid var(--edge)}td:first-child{color:var(--jade);width:45%}
+#restore{position:absolute;bottom:12px;right:16px;border:1px solid #c6e2e257;background:#09232bc9;padding:8px;border-radius:9px;opacity:.46;z-index:5}
+#restore:hover{opacity:1}
+#splash{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 51% 29%,#214f52,#102c36 65%,#061d2a);z-index:60;text-align:center;transition:opacity .42s}
+#splash svg{width:100px;height:97px;margin:0 auto 20px}
+#splash h2{font:500 26px/1.6 var(--serif);letter-spacing:.12em;margin:0 0 10px}
+#splash .en{font-size:11px;letter-spacing:.34em}
+#loadLine{margin:35px auto 15px;width:220px;height:2px;background:#9aebdc36;border-radius:3px;overflow:hidden}
+#progress{height:100%;width:8%;background:var(--jade);transition:width .45s}
+#loading{font-size:12px;letter-spacing:.06em;color:var(--secondary);padding:0 16px;max-width:500px;line-height:1.8}
+#warning{margin:18px;max-width:540px;white-space:pre-wrap;color:var(--amber);user-select:text}
+::-webkit-scrollbar{width:5px;height:4px}::-webkit-scrollbar-thumb{border-radius:7px;background:#d9f2ee42}
+body.file #movie,body.file #tip,body.file #controls{display:none}
+@media(max-width:1100px){
+ #brand{top:23px;left:23px;gap:11px}.mark{width:42px;height:52px}
+ #brand h1{font-size:20px}#brand .en{font-size:9px}#top{top:24px;right:24px;gap:7px}.search{width:176px}
+ .view{padding:10px 11px;gap:8px;min-width:0}.view b{font-size:13px}.view svg{width:32px;height:29px}.view em{font-size:9px}
+ #dock{left:23px}#movie{right:23px;width:308px}#tip{display:none}
+ #layerPanel{top:81px;right:24px}
+}
+@media(max-width:930px){
+ .tool{width:46px;padding:0}.tool .name,.search kbd,.view svg{display:none}
+ .search{width:153px}#suggest{width:263px}#brand h1{font-size:18px}
+ .view{padding:9px 15px;text-align:center}.view b{font-size:13px}
+ #controls{right:18px}#movie{min-height:64px;padding:10px 14px;width:269px}#movieHead .en{display:none}
+ .extra{display:none}
+}
+@media(max-width:740px){
+ #brand{top:max(15px,env(safe-area-inset-top));left:16px}.mark{width:34px;height:42px}#brand h1{font-size:18px}#brand .en{font-size:8px;letter-spacing:.18em;margin-top:2px}
+ #top{left:15px;right:15px;top:73px;gap:7px;height:39px}
+ .search,#switch,.tool{height:39px;border-radius:10px}
+ #switch{padding:3px}#switch button{padding:0 9px;height:31px;font-size:12px;gap:5px}
+ #switch .ico{width:15px;height:15px}.tool{width:39px}.search{width:100%;padding:0 10px;gap:7px}#query{font-size:12px;min-width:0}
+ #searchBox{flex:1;min-width:0}#suggest{top:48px;width:min(295px,89vw);max-height:50vh}#layerPanel{top:122px;right:15px;max-height:calc(100% - 226px)}
+ #controls{top:42%;right:14px}#north{width:44px;height:44px}#zoom{width:39px}#zoom button{width:33px;height:38px}
+ #dock{bottom:39px;left:14px;right:14px;max-width:unset;border-radius:13px;gap:1px;padding:4px}
+ .view{padding:8px 2px;flex:1;border-radius:9px}.view em{letter-spacing:.12em;font-size:9px}.view b{font-size:12px}
+ .pin b{font-size:11px;padding:4px 6px}
+ #movie{bottom:111px;left:14px;right:14px;width:auto;min-height:0;padding:10px 15px}#movieHead .en{display:block}
+ footer{bottom:11px;left:16px;right:16px;gap:8px;font-size:10px}
+ #sourceMark{display:none}footer button{font-size:11px}#credits:before{content:"© OSM · ";opacity:.9}
+ #file{bottom:11px;left:10px;right:10px;top:auto;width:auto;max-height:49vh;z-index:7}
+ body.file #dock,body.file footer,body.file #top,body.file #brand{display:none}
+ body.file #interface::before{display:none}
+ .fileHead{padding:13px 16px 10px}.fileHead strong{font-size:17px;margin:0}.fileMeta{font-size:11px}
+ #file main{padding:0 16px 15px}#photo{height:148px}
+ #help{padding:19px 20px}.en{font-size:9px}.fileBody p{font-size:12px}
+}
+@media(max-height:560px){#controls{display:none}#dock{bottom:27px}#movie{bottom:27px}#layerPanel{max-height:62vh}footer{bottom:6px}#file{max-height:68vh;top:75px;bottom:unset}#brand{top:14px}#top{top:15px}#suggest{max-height:52vh}}
+@media(max-width:740px) and (max-height:560px){#brand{display:none}#movie{bottom:99px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.aiLine{display:flex;justify-content:space-between;font-size:11px;color:#bfd3da;margin:10px 0 12px}.aiLine b,.swatch b{color:var(--jade);font-weight:500}
+#photo.aiBoard{height:auto;aspect-ratio:1/1;background:#08151a}
+.genInfo summary{font-size:12px;cursor:pointer;color:var(--jade);padding:7px 0}
+.genInfo p{font-size:11px}
+@media(max-width:396px){#credits{font-size:10px}footer{gap:5px}#freeze span:last-child{display:none}#movieTitle{font-size:13px}}
+@media(max-width:340px){.view b{font-size:11px}.view em{font-size:8px}#switch button{padding:0 5px}#credits:before{display:none}}
+#file .fileHead{background:#0b202b;position:sticky;top:0;z-index:2}
+#tabRow{position:sticky;top:77px;z-index:2}
+#tabRow button{white-space:nowrap}
+@media(max-width:740px){#tabRow{top:57px}#photo.aiBoard{max-height:48vh}}
+</style>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<meta name="description" content="在线探索东莞黄旗山、莞水滨岸与鸿福路一带的三维城市沙盘，自由旋转、聚焦十二处地标，观看四幕夜景灯光秀。">
+<meta property="og:title" content="东莞 · 旗山莞水新中轴 | 互动三维沙盘">
+<meta property="og:image" content="https://wgfdiy.github.io/dongguan-sandbox/assets/river-2cb216ea5858a0a8d650.jpg">
+<style>#splash{background:linear-gradient(#071923a8,#06252de8),url(assets/river-2cb216ea5858a0a8d650.jpg) center/cover}#splash>div{max-width:100vw}#splash h2{font-size:clamp(18px,5vw,28px)}#progress{width:0}#downloads{display:flex;align-items:center;justify-content:center;gap:22px;font-size:12px}#downloads a{padding:8px}#retry{color:var(--amber);padding:8px}#loading{font-variant-numeric:tabular-nums}#splash .en{color:#dcf1ef}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="seal" viewBox="0 0 58 66">
+<path d="M5 10Q5 4 11 4H47Q53 4 53 10V55Q53 61 47 61H11Q5 61 5 55Z" fill="#0d4148" fill-opacity=".44" stroke="#dcfaea" stroke-width="1.5"/>
+<g fill="none" stroke="#b2f3d9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 34 20 22 25 29 35 12 45 30M15 38l5-7 5 6 10-16 11 16M13 42Q21 38 29 42T45 42M13 47Q21 43 29 47T45 47M13 52Q21 48 29 52T45 52"/></g><circle cx="17.5" cy="15.5" r="3.6" fill="#ffda99"/>
+</symbol></defs></svg>
+<canvas id="map" aria-label="东莞三维城市沙盘，可旋转、平移和缩放" tabindex="0"></canvas>
+<div id="tags"></div>
+<div id="interface">
+ <header id="brand"><svg class="mark" viewBox="0 0 58 66"><use href="#seal"/></svg>
+ <div><h1>东莞 · 旗山莞水新中轴</h1><div class="en">Dongguan &nbsp; / &nbsp; Urban Atlas</div></div></header>
+ <div id="top">
+  <div id="searchBox">
+   <label for="query" class="surface search"><span data-icon="search"></span><input id="query" type="text" placeholder="搜索地标" autocomplete="off" aria-label="搜索十二处地标"><kbd>/</kbd></label>
+   <div class="surface" id="suggest" hidden></div>
+  </div>
+  <div id="switch" class="surface" aria-label="日夜模式"><button id="day" aria-pressed="true"><span data-icon="sun"></span>日景</button><button id="night" aria-pressed="false"><span data-icon="moon"></span>灯光秀</button></div>
+  <button id="layers" aria-label="图层" title="图层开关" aria-expanded="false" class="surface tool"><span data-icon="layers"></span><span class="name">图层</span></button>
+ </div>
+ <aside id="layerPanel" hidden class="surface"></aside>
+ <div id="controls">
+  <button class="surface" id="north" aria-label="复位正北" title="朝向正北"><svg id="arrow" viewBox="0 0 50 50"><text fill="white" x="25" y="12" font-size="10" font-family="Segoe UI" text-anchor="middle">N</text><path fill="#99efd3" d="M25 15 32 32 25 29 18 32Z"/><path fill="#95adba" d="M25 43 31 31 25 29 19 31Z"/></svg></button>
+  <div id="zoom" class="surface"><button id="plus" title="拉近" aria-label="拉近"><span data-icon="plus"></span></button><button id="minus" title="拉远" aria-label="拉远"><span data-icon="minus"></span></button><button id="home" aria-label="回到全景" title="回到全景  H"><span data-icon="home"></span></button></div>
+ </div>
+ <nav id="dock" class="surface" aria-label="航拍机位"></nav>
+ <section id="movie" hidden class="surface">
+ <div id="movieHead"><button id="play" aria-label="暂停或继续"></button><span id="movieTitle">莞水青潮</span><span class="en" id="act">ACT I</span><span id="clock">00.0 / 48 s</span></div>
+ <input aria-label="灯光秀进度" id="timeline" type="range" min="0" max="48" value="0" step=".01">
+ </section>
+ <div id="tip"><span><span data-icon="mouse"></span>拖动旋转</span><span><span data-icon="move"></span>右键平移</span><span><span data-icon="wheel"></span>滚轮缩放</span></div>
+ <footer><span id="scale"><b></b></span><span class="extra">52.416 km²</span><i class="extra"></i>
+  <span id="sourceMark">© OpenStreetMap contributors · Copernicus · CBMF</span><button id="credits">来源与许可</button>
+  <span class="push"></span>
+  <button id="freeze" title="暂停全部动态" aria-label="暂停全部动态"><span data-icon="pause"></span><span>暂停</span></button>
+  <button id="manual"><span data-icon="help"></span>操作</button><button id="hideUI"><span data-icon="expand"></span>净景</button>
+ </footer>
+ <section id="file" class="surface" hidden></section>
+ <div id="curtain" hidden><section class="surface" id="help" hidden></section><section class="surface" id="lightview" hidden></section></div>
+</div>
+<button id="restore" hidden title="恢复界面  Esc" aria-label="恢复界面"><span data-icon="restore"></span></button>
+<div id="splash"><div><svg><use href="#seal"/></svg><h2>东莞 · 旗山莞水新中轴</h2><div class="en">Dongguan &nbsp; / &nbsp; Urban Atlas</div><div id="loadLine"><div id="progress"></div></div><div id="loading" role="status">正在展开莞水与旗峰之间的城市</div><div id="warning" role="alert"></div><div id="downloads"><button id="retry" hidden>重新加载</button><a target="_blank" rel="noopener" href="https://github.com/wgfdiy/dongguan-sandbox/releases/tag/v1.0.0">下载离线版 ↗</a></div></div></div>
+<script type="text/plain" id="ofl">Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script>
+<script type="text/plain" id="mit">The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</script>
+<script type="application/json" id="park">{"id":13,"cat":"山水景观","name":"黄旗山 · 旗峰公园","tag":"旗峰之巅与登山步道","pos":[2479.04,-83.22],"place":"东城街道 · 旗峰公园","aliases":"黄旗山 旗峰山 山顶灯笼 红灯笼 黄旗山顶挂灯笼 旗峰公园","ht":"山顶观景台","coords":[113.769196,23.0172524],"proof":"way/1539774065 · node/11514003324 · way/520436667","ref":"https://www.openstreetmap.org/way/1539774065","ref2":"https://registry.opendata.aws/copernicus-dem/","summary":"红灯笼立在山顶观景台中央。根据俯视图和侧面实拍制作弧面灯身、金色骨架、八角基座、石栏及南北台阶。向西南偏西能望见东莞大道一带的塔楼。","limit":"OSM 峰点对应的 30 米数字表面模型采样约 178.77 米。峰点 200 米内，处理后最高地表约 178.01 米。灯笼和平台台阶按足迹、照片比例推定，未作现场测高。","photos":[{"id":93642383,"title":"东莞旗峰公园灯笼 DJI 0618 (3).jpg","url":"https://commons.wikimedia.org/?curid=93642383","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2020-04-01","author":"David290","w":960,"h":720,"aspect":"主峰侧面与登山林冠"},{"id":93642382,"title":"东莞旗峰公园灯笼 DJI 0620 (3).jpg","url":"https://commons.wikimedia.org/?curid=93642382","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2020-04-01","author":"David290","w":960,"h":720,"aspect":"俯瞰灯笼和观景平台"},{"id":159629417,"title":"Qifeng Park, Dongguan, Guangdong China (February 12, 2025) (71).jpg","url":"https://commons.wikimedia.org/?curid=159629417","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-02-12","author":"茅野ふたば","w":960,"h":540,"aspect":"石栏与登山道"},{"id":98983270,"title":"Qifeng Park1682.jpg","url":"https://commons.wikimedia.org/?curid=98983270","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2019-07-18","author":"David290","w":960,"h":1280,"aspect":"林间台阶"}]}</script>
+<script type="application/json" id="cards">[{"idx":1,"id":1,"name":"民盈·国贸中心","pos":[1345.8,-424.08],"objects":43,"faces":35588,"bounds":[[-193.837,116.114],[-122.045,317.634],[-0.3,422.6]],"components":["T1 · 南塔与钢冠","T3 · 北塔与银色环带","T5 · 商务楼","主塔 · 入口及转换层","主塔 · 渐变八角幕墙","主塔 · 通透冠架","国贸城 · 商业裙房","酒店组团"],"mats":["ash","dark","pearl","rib","bronze","ice","slate","az","mesh","sil","ti","teal","ink","glow"],"place":"东城街道 · 鸿福东路1号","cat":"商务地标","tag":"塔楼群与商业裙楼","summary":"主塔 T2 采用 The Skyscraper Center 与 OSM 相符的 422.6 米，取 85 层。华森设计资料列 393.9 米，此处作为冠架起点。主塔由方形渐变至切角八边形，南塔为开放钢冠，北塔为浅色层带与深色竖缝。五座塔楼与弧线裙楼分别建模。","limit":"方案与竣工资料口径不一。OSM 的 T2 标 96 层，T1、T3 均为 210 米。楼宇数据库另列 T1 为 260 米，东莞时间网报道 T1 约 210 米、T3 约 242 米。参照山顶实拍中南低北高的关系，南塔取实体 187.7 米加开放冠架至约 209 米，北塔取 225 米。附塔编号、冠架起点及酒店翼高度有推定。","ht":"422.6 m","coords":[113.7581353,23.0141904],"proof":"way/1311436810、way/1287829518、way/1311436803、way/1311436804、way/1311436809、way/1311436811","ref":"https://www.huasen.com.cn/touch/otherbusiness/busiDt.aspx?id=10000669","ref2":"https://www.skyscrapercenter.com/building/minying-international-trade-center-t2/14196","aliases":"国贸 民盈 东莞第一高楼 国贸城 东莞洲际酒店 T2","photos":[{"id":136632529,"title":"Minying International Trade Center, Dongguan-2022.jpg","url":"https://commons.wikimedia.org/?curid=136632529","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2022-03-02","author":"David290","w":960,"h":1708,"aspect":"建筑外观"},{"id":194403657,"title":"东莞民盈国贸大厦T2 13122024.jpg","url":"https://commons.wikimedia.org/?curid=194403657","license":"CC BY 4.0","rights":"https://creativecommons.org/licenses/by/4.0","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":1707,"aspect":"建筑外观"},{"id":121764958,"title":"Minying International Trade Center T2 in 2021.jpg","url":"https://commons.wikimedia.org/?curid=121764958","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2022-07-28","author":"David290","w":960,"h":1707,"aspect":"建筑外观"},{"id":115808081,"title":"東莞國際貿易中心-2022.jpg","url":"https://commons.wikimedia.org/?curid=115808081","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2022-03-02","author":"David290","w":960,"h":1439,"aspect":"建筑外观"},{"id":159629525,"title":"Qifeng Park, Dongguan, Guangdong China (February 12, 2025) (76).jpg","url":"https://commons.wikimedia.org/?curid=159629525","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-02-12","author":"茅野ふたば","w":960,"h":540,"aspect":"黄旗山俯瞰南城"},{"id":182524853,"title":"东莞市民中心（2025年12月20日）.jpg","url":"https://commons.wikimedia.org/?curid=182524853","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-12-20","author":"茅野ふたば","w":960,"h":540,"aspect":"傍晚天际线"}],"swatches":[{"key":"az","place":"主塔玻璃","values":["深蓝镀膜玻璃","21536b",0.53,0.078,"glass"],"quad":"左上","mix":0.095,"repeat":12.8},{"key":"sil","place":"冠架及竖梃","values":["阳极氧化铝","b4c4c5",0.78,0.218,"metal"],"quad":"右上","mix":0.155,"repeat":5.15},{"key":"ti","place":"设备腰线","values":["钛锌灰板","818f96",0.77,0.218,"metal"],"quad":"左下","mix":0.155,"repeat":5.15},{"key":"bronze","place":"商业裙楼","values":["香槟金属","b59665",0.71,0.218,"metal"],"quad":"右下","mix":0.155,"repeat":5.15}],"extra":[["东莞市卫生健康局抽查名录 · 国贸中心5号商业楼","https://dghb.dg.gov.cn/attachment/0/81/81416/3714979.pdf#page=27","鸿福东路1号"],["The Skyscraper Center · T1","https://www.skyscrapercenter.com/building/minying-international-trade-center-t1/14782","T1 条目列 260 m，与设计和街景关系有差异"],["东莞时间网 · 写字楼调查","https://www.timedg.com/p/21143251.shtml","另载规划 T1 约 210 m、T3 约 242 m"],["东莞时间网 · 民盈集团介绍","https://pub.timedg.com/a/2019-03/20/AP611c8cade4b061d10569da30.html","五座塔楼，酒店与商业附楼低于百米"]],"boards":{"study":{"id":"gen-img-1797781451-PQtkJqCeVykDOAuHSd9f","model":"bytedance-seed/seedream-5-5","file":"D01-study.jpg","size":[2048,2048],"reference":[194403657,136632529],"completed":"2026-12-20T15:45:11.694079+00:00","charged":0.051,"sha256":"9d150f66cd67711abd0f3ee20198b70bc0b5042e71bbf0f2f3c3a45467d716dd"},"material":{"id":"gen-img-1797781456-2kC96XCyEFjYHyOekAGq","model":"bytedance-seed/seedream-5-5","file":"D01-material.jpg","size":[2048,2048],"reference":[194403657],"completed":"2026-12-20T15:45:19.403982+00:00","charged":0.043,"sha256":"8e12d6ea90382589ce68af2edc988cbc2d03a69e8399ba98e7605626f4afe8e7"}},"caution":"双视图只用于比较收分趋势。冠架和附塔的数量、位置以足迹、实拍及设计资料为准。"},{"idx":2,"id":2,"name":"东莞台商大厦","pos":[1020.96,-681.63],"objects":23,"faces":32927,"bounds":[[-63.325,86.025],[-109.725,39.822],[-0.26,289.026]],"components":["临街裙楼 · 商业入口","双曲幕墙 · 弧面","基座","塔冠 · 两侧翼缘"],"mats":["slate","dark","mesh","ti","teal","sil","ink","ash","bronze","rib"],"place":"东城街道 · 东莞大道东城段11号","cat":"商务地标","tag":"环球经贸中心","summary":"施工资料、The Skyscraper Center 及 OSM 均记录塔高 289 米，地上 68 层。弧形幕墙、横向金属层带和顶部两翼形成有凹口的塔冠，低层裙房沿斜向街廓展开。","limit":"塔冠的高差、裙房功能与东北侧门廊位置依外观和足迹估计，未核实确切入口。照片原名为 Dongguan Tower / Financial Tower，以外形和区位比对。","ht":"289 m","coords":[113.7549648,23.0118768],"proof":"way/1458006476、way/1458006477","ref":"https://ccsic.cscec.com/zjgg/xwzx31/gskx31/201305/2712175.html","ref2":"https://www.skyscrapercenter.com/building/dongguan-tba-tower/583","aliases":"台商大厦 环球经贸中心 台商会馆","photos":[{"id":46465652,"title":"Dongguan jour.JPG","url":"https://commons.wikimedia.org/?curid=46465652","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2015-07-26","author":"Le Chevreusier","w":960,"h":1440,"aspect":"建筑外观"},{"id":46005938,"title":"DONGGUAN FINANCIAL CENTER.JPG","url":"https://commons.wikimedia.org/?curid=46005938","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2015-08-22","author":"Archimusic","w":960,"h":1440,"aspect":"夜景"},{"id":87854917,"title":"東莞國際貿易中心.jpg","url":"https://commons.wikimedia.org/?curid=87854917","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2019-07-18","author":"David290","w":960,"h":1677,"aspect":"国贸建设期双塔视角"},{"id":80590633,"title":"旗峰山顶看南城.jpg","url":"https://commons.wikimedia.org/?curid=80590633","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2019-07-18","author":"David290","w":960,"h":720,"aspect":"国贸建设期山顶远眺"}],"swatches":[{"key":"teal","place":"弧形幕墙","values":["蓝灰单元幕墙","35606a",0.52,0.078,"glass"],"quad":"左上","mix":0.095,"repeat":12.8},{"key":"sil","place":"横向腰线","values":["阳极氧化铝","b4c4c5",0.78,0.218,"metal"],"quad":"右上","mix":0.155,"repeat":5.15},{"key":"ti","place":"双翼冠架","values":["钛锌灰板","818f96",0.77,0.218,"metal"],"quad":"左下","mix":0.155,"repeat":5.15},{"key":"dark","place":"裙楼玻璃","values":["入口深色玻璃","1b3841",0.48,0.078,"glass"],"quad":"右下","mix":0.095,"repeat":12.8}],"extra":[["新浪财经 · 京东 MALL 项目备案报道","https://finance.sina.cn/2023-03-08/detail-imykeaix0296454.d.html","东莞大道东城段11号，环球经贸中心"],["高德地图 · 环球经贸中心地点信息","https://www.amap.com/place/B03018N86L","仅复核文字地址及所属街道，未取地图、经纬度或影像"]],"boards":{"study":{"id":"gen-img-1797781510-8v2tktI5mIMRSnWaGFuB","model":"bytedance-seed/seedream-5-5","file":"D02-study.jpg","size":[2048,2048],"reference":[46465652,46005938],"completed":"2026-12-20T15:46:13.051664+00:00","charged":0.051,"sha256":"d0b408531415cb14aa655af0ea935ad9cd737906fdb3337ea2bac8c07980e0a6"},"material":{"id":"gen-img-1797781515-K0yGOJf75sdLlV2PUsIr","model":"bytedance-seed/seedream-5-5","file":"D02-material.jpg","size":[2048,2048],"reference":[46465652],"completed":"2026-12-20T15:46:22.476113+00:00","charged":0.043,"sha256":"1703368cf411606e16f6b5c7c1b0cd88adc6ddc172b700e0e5b018c5001eb350"}},"caution":"塔冠的转折在生成图中有偏差。以日景仰视和夜景外轮廓共同判断双翼形体。"},{"idx":3,"id":3,"name":"东莞市行政中心","pos":[170.08,602.03],"objects":35,"faces":12569,"bounds":[[-180.003,157.079],[-103.854,125.298],[-0.33,72.672]],"components":["东楼 · 六层办公","主楼 · 中央窗墙","主楼 · 基座与阶梯","北楼 · 六层办公","国旗台及门廊","西楼 · 六层办公"],"mats":["slate","ash","stone","teal","dark","mesh","chalk","rib","ti","ice","pine","mar","sil","lantern","gilt"],"place":"南城街道 · 鸿福路99号","cat":"公共建筑","tag":"行政办事中心","summary":"16 层主楼朝南偏西面向广场，6 层的东楼、西楼与北楼从三面围合。主楼正面为浅色密格窗墙，两端有水平条带，入口前设门廊、台阶和旗台。","limit":"四栋楼取自 OSM 多边形关系。用层数和实拍比例推定总高，主立面的网格间距、屋面及背面仅作近似。","ht":"主楼 16 层","coords":[113.74666,23.0234081],"proof":"relation/19166415、relation/19166412、relation/19166413、relation/19166414","ref":"https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202505/t20250519_24616915.htm","ref2":"http://pub.timedg.com/s/2021-09/24/AP614daed8e4b04b2275b01db1.html","aliases":"东莞市人民政府 市政府 行政办事中心 中心广场","photos":[{"id":163470951,"title":"Dongguan People’s Government (April 12, 2025).jpg","url":"https://commons.wikimedia.org/?curid=163470951","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-04-12","author":"茅野ふたば","w":960,"h":540,"aspect":"建筑外观"},{"id":163470948,"title":"Dongguan People’s Government (2) (April 12, 2025).jpg","url":"https://commons.wikimedia.org/?curid=163470948","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-04-12","author":"茅野ふたば","w":960,"h":540,"aspect":"主楼近景"}],"swatches":[{"key":"chalk","place":"竖向窗架","values":["浅色陶板","e2e3db",0.06,0.57,"ceramic"],"quad":"左上","mix":0.12,"repeat":4.75},{"key":"teal","place":"玻璃窗带","values":["蓝灰单元幕墙","35606a",0.52,0.078,"glass"],"quad":"右上","mix":0.095,"repeat":12.8},{"key":"ash","place":"石材基座","values":["灰白花岗岩","b9b7ad",0.05,0.71,"stone"],"quad":"左下","mix":0.256,"repeat":4.68},{"key":"rib","place":"顶部横框","values":["浅银金属肋","d2d8d7",0.69,0.218,"metal"],"quad":"右下","mix":0.155,"repeat":5.15}],"extra":[],"boards":{"study":{"id":"gen-img-1797781571-C8PaeUQhjJtaQyxQg9dN","model":"bytedance-seed/seedream-5-5","file":"D03-study.jpg","size":[2048,1366],"reference":[163470951,163470948],"completed":"2026-12-20T15:46:58.140980+00:00","charged":0.051,"sha256":"474e35e0b43e2e29f42d0adfbfa29629b4b2f8f360cffab75970a2a9a10d7c46"},"material":{"id":"gen-img-1797781575-r4x97dGQWnhNM64uEFTZ","model":"bytedance-seed/seedream-5-5","file":"D03-material.jpg","size":[2048,2048],"reference":[163470951],"completed":"2026-12-20T15:47:22.268638+00:00","charged":0.043,"sha256":"3ef0161710ac9125363b24855a034cb7b5b8beb29a18469478f20ec91d7d584b"}},"caution":"正立面和配楼以照片与足迹为准。生成图的后场与窗格数量不作尺寸依据。"},{"idx":4,"id":4,"name":"东莞会议大厦","pos":[233.75,51.4],"objects":17,"faces":1623,"bounds":[[-72.498,70.588],[-72.036,72.036],[-0.25,31.32]],"components":["会议厅与后场","公共门厅 · 柱廊","四周出檐","石阶基座"],"mats":["ash","stone","ti","dark","sil","mesh","glow","ice","bronze","pearl","rib"],"place":"南城街道 · 鸿福路99号，广场东侧","cat":"公共建筑","tag":"深出檐与柱廊","summary":"会议大厦在广场东侧。西向主立面以深出檐、浅色柱列和深色入口幕墙构成，另一面可见较密的竖向窗间墙。","limit":"正、侧面及夜景由三张街面照片交叉核对。屋面中央体量和后场尺寸没有竣工图，保留简化几何。","ht":"约 31 m","coords":[113.7472815,23.0184617],"proof":"way/520278683","ref":"https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202505/t20250519_24616915.htm","ref2":"https://www.openstreetmap.org/way/520278683","aliases":"会议大厦 会议中心","photos":[{"id":163470956,"title":"Conference Mansion (April 12, 2025).jpg","url":"https://commons.wikimedia.org/?curid=163470956","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-04-12","author":"茅野ふたば","w":960,"h":540,"aspect":"建筑外观"},{"id":156692857,"title":"GD 廣東 Guangdong 東莞 Guangguan 東城區 DongCheng Meeting Mansion 東莞大道 Dongguan Avenue Dadao Blvd December 2024 R12S.jpg","url":"https://commons.wikimedia.org/?curid=156692857","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":720,"aspect":"侧立面"},{"id":156667671,"title":"DG 東莞 DongGuan 南城區 Nancheng 鴻福路 HongFu Road 開會大廈 Meeting Mansion night December 2024 R12S 01.jpg","url":"https://commons.wikimedia.org/?curid=156667671","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":720,"aspect":"夜间入口"}],"swatches":[{"key":"stone","place":"浅色柱列","values":["浅米洞石","d3cbb9",0.04,0.75,"stone"],"quad":"左上","mix":0.256,"repeat":4.68},{"key":"dark","place":"入口玻璃","values":["入口深色玻璃","1b3841",0.48,0.078,"glass"],"quad":"右上","mix":0.095,"repeat":12.8},{"key":"pearl","place":"悬挑屋檐","values":["珍珠灰铝板","a5aaab",0.64,0.218,"metal"],"quad":"左下","mix":0.155,"repeat":5.15},{"key":"bronze","place":"雨棚金属","values":["香槟金属","b59665",0.71,0.218,"metal"],"quad":"右下","mix":0.155,"repeat":5.15}],"extra":[["东莞市交通主管部门 · 信息公开指南","https://gdjt.dg.gov.cn/zwgk/zfxxgkml/zfxxgkzn/content/post_4517730.html","南城街道鸿福路99号会议大厦"]],"boards":{"study":{"id":"gen-img-1797781630-0wEBtz5UIzoY2KUpka0a","model":"bytedance-seed/seedream-5-5","file":"D04-study.jpg","size":[2048,1366],"reference":[156692857,163470956],"completed":"2026-12-20T15:48:01.791522+00:00","charged":0.051,"sha256":"74e16f9a073d32c33f5b4ef9ee39b649678d6abfa709c3b08854c48a59ea55d0"},"material":{"id":"gen-img-1797781635-OS835bx26igLjpTUafml","model":"bytedance-seed/seedream-5-5","file":"D04-material.jpg","size":[2048,2048],"reference":[156692857],"completed":"2026-12-20T15:48:26.996218+00:00","charged":0.043,"sha256":"7957ef10a76414f3fcd59b4a39f67b9a0e42a1ba7e46a6ce16169c492d78ae1b"}},"caution":"深檐及柱廊以街景为准。推演中的顶面、柱距和厅内分隔未经实测。"},{"idx":5,"id":5,"name":"东莞玉兰大剧院","pos":[-234.67,-139.28],"objects":21,"faces":21249,"bounds":[[-64.16,68.82],[-81.106,77.025],[-0.31,44.097]],"components":["东向弧面 · 分层玻璃环廊","双弧屋面与舞台塔","基座","广场入口 · 拉索雨棚","舞台塔上部 · 弧形金属围护"],"mats":["ash","slate","teal","mesh","dark","sil","ink","ti","pearl","rib","ice"],"place":"南城街道 · 鸿福路96号，中心广场西翼","cat":"演艺建筑","tag":"围绕剧场的曲面","summary":"东侧外倾玻璃弧面由银色层带环绕，西侧为内收的石材曲面。两个锥台沿相反方向升降，在屋面交汇。入口雨棚向广场伸出。","limit":"介绍资料列西侧内倾 62°、东侧外倾 72.65°。使用足迹曲线及分层收放近似变化坡度。舞台塔、背面屋面与雨棚细部未作实测。","ht":"约 44 m","coords":[113.7427096,23.0167488],"proof":"way/520281241","ref":"https://www.sznews.com/content/mb/2021-04/13/content_24127202.htm?cxid=iga","ref2":"http://www.sodongguan.com/index.php/cms/show-1371.html","aliases":"玉兰 剧院 歌剧院","photos":[{"id":163470966,"title":"Dongguan Yulan Theatre (April 12, 2025).jpg","url":"https://commons.wikimedia.org/?curid=163470966","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-04-12","author":"茅野ふたば","w":960,"h":540,"aspect":"建筑外观"},{"id":137004523,"title":"Dongguan Yulan Theatre.jpg","url":"https://commons.wikimedia.org/?curid=137004523","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2023-09-01","author":"X-SHLIED","w":960,"h":720,"aspect":"弧面轮廓"},{"id":147036678,"title":"DG 東莞 DongGuan 南城區 Nancheng 鴻福路 HongFu Road 東莞玉蘭大劇院 Dongguan Yulan Theatre March 2024 R12S.jpg","url":"https://commons.wikimedia.org/?curid=147036678","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-03-30","author":"Loo LaLa GDong 0392","w":960,"h":720,"aspect":"建筑外观"},{"id":156667280,"title":"DG 東莞 DongGuan 南城區 Nancheng 鴻福路 HongFu Road 東莞露天廣場 outdoor square 東莞玉蘭大劇院 Dongguan Yulan Theatre night December 2024 R12S 04.jpg","url":"https://commons.wikimedia.org/?curid=156667280","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":720,"aspect":"夜间入口"}],"swatches":[{"key":"teal","place":"外倾玻璃","values":["蓝灰单元幕墙","35606a",0.52,0.078,"glass"],"quad":"左上","mix":0.095,"repeat":12.8},{"key":"sil","place":"水平分格","values":["阳极氧化铝","b4c4c5",0.78,0.218,"metal"],"quad":"右上","mix":0.155,"repeat":5.15},{"key":"pearl","place":"屋面金属","values":["珍珠灰铝板","a5aaab",0.64,0.218,"metal"],"quad":"左下","mix":0.155,"repeat":5.15},{"key":"ice","place":"入口雨棚","values":["低铁玻璃","789da6",0.48,0.078,"glass"],"quad":"右下","mix":0.095,"repeat":12.8}],"extra":[["中国广播网 · 玉兰大剧院","https://www.cnr.cn/2010zhuanti/9jieyishujie/cgjieshao/201004/t20100422_506324299.html","鸿福路96号"]],"boards":{"study":{"id":"gen-img-1797781696-pvn6RHEek18bTJPDsrjV","model":"bytedance-seed/seedream-5-5","file":"D05-study.jpg","size":[2048,1366],"reference":[147036678,137004523],"completed":"2026-12-20T15:49:03.371415+00:00","charged":0.051,"sha256":"d3d4f83978eec6b0c0c9e6d583b6dd2dc04fa07ec8257f47d25e596c9cc117fb"},"material":{"id":"gen-img-1797781701-k61BFeuLMwOA4CYoXsOt","model":"bytedance-seed/seedream-5-5","file":"D05-material.jpg","size":[2048,2048],"reference":[147036678],"completed":"2026-12-20T15:49:13.429498+00:00","charged":0.043,"sha256":"ba0c9681b776db2a321af63cddfb46a18abc854a1951845f233053c39b4e612a"}},"caution":"只参考环绕的分层表皮。实际建模依照 OSM 两段曲线与实拍入口，背侧为推定。"},{"idx":6,"id":6,"name":"东莞图书馆","pos":[177.38,-209.76],"objects":23,"faces":8403,"bounds":[[-73.112,73.166],[-60.45,60.606],[-0.31,34.322]],"components":["东翼及中庭","基座","架空书廊与玻璃顶棚","阅览翼 · 条形遮阳"],"mats":["ash","slate","dark","teal","mesh","rib","ice","sil","mar","bronze","stone","gilt","ti","pearl"],"place":"南城街道 · 鸿福路南侧，中心广场东翼","cat":"公共文化","tag":"遮阳百叶与通透入口","summary":"图书馆位于剧院东侧。金属水平百叶、玻璃阅读翼、架空连廊和网格顶棚围出下方公共门厅。","limit":"北面入口由实拍确定。弯曲立面以分段平面近似，其他方向和遮阳片间距为估计值。红色栏幅依据实拍，用花叶与书页轮廓近似其图案。","ht":"约 34 m","coords":[113.7467313,23.0161157],"proof":"way/520281240","ref":"https://news.sina.com.cn/o/2005-08-04/10206610071s.shtml","ref2":"https://www.dglib.cn/","aliases":"图书馆 东莞市图书馆","photos":[{"id":163470960,"title":"Dongguan Library (April 12, 2025).jpg","url":"https://commons.wikimedia.org/?curid=163470960","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-04-12","author":"茅野ふたば","w":960,"h":540,"aspect":"建筑外观"},{"id":156691718,"title":"GD 廣東 Guangdong 東莞 Dongguan 東城區 DongCheng 東莞圖書館 Dongguan Library December 2024 R12S 01.jpg","url":"https://commons.wikimedia.org/?curid=156691718","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":720,"aspect":"入口近景"},{"id":156691720,"title":"GD 廣東 Guangdong 東莞 Dongguan 東城區 DongCheng 東莞圖書館 Dongguan Library December 2024 R12S 02.jpg","url":"https://commons.wikimedia.org/?curid=156691720","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":720,"aspect":"门廊细节"}],"swatches":[{"key":"mesh","place":"百叶","values":["银灰百叶","919e9d",0.64,0.218,"metal"],"quad":"左上","mix":0.155,"repeat":5.15},{"key":"ice","place":"玻璃廊桥","values":["低铁玻璃","789da6",0.48,0.078,"glass"],"quad":"右上","mix":0.095,"repeat":12.8},{"key":"rib","place":"顶棚梁","values":["浅银金属肋","d2d8d7",0.69,0.218,"metal"],"quad":"左下","mix":0.155,"repeat":5.15},{"key":"mar","place":"入口色带","values":["铜红陶板","9a4c3c",0.08,0.6,"ceramic"],"quad":"右下","mix":0.196,"repeat":4.75}],"extra":[["东莞图书馆 · 到馆指南","https://www.dglib.cn/dglib/fwck/list_tt.shtml","鸿福路南侧中心广场内"]],"boards":{"study":{"id":"gen-img-1797781743-uUkXeI8ouTIXmuF6x4bh","model":"bytedance-seed/seedream-5-5","file":"D06-study.jpg","size":[2048,1366],"reference":[156691718,163470960],"completed":"2026-12-20T15:49:56.105903+00:00","charged":0.051,"sha256":"085edf2bfdab6ec2ce573be1e4c0aeeedd93c0695e32f5236311cbf254772796"},"material":{"id":"gen-img-1797781749-TaNxeVrtfTcbDop1uADt","model":"bytedance-seed/seedream-5-5","file":"D06-material.jpg","size":[2048,2048],"reference":[156691718],"completed":"2026-12-20T15:50:08.754819+00:00","charged":0.043,"sha256":"a9f61976d295a616ffb43f8b29345edc2d6cc6e64c4e158ba91164392346e87c"}},"caution":"廊桥、百叶和顶棚依实拍落位。广告与门楣文字不从生成图复制。"},{"idx":7,"id":7,"name":"东莞展览馆","pos":[-150.48,131.03],"objects":15,"faces":2197,"bounds":[[-56.628,56.628],[-58.533,58.533],[-0.25,31.334]],"components":["主展厅 · 上部采光带","基座","西侧叠片幕墙","首层通廊及石材门框"],"mats":["ash","teal","mesh","pearl","dark","slate","rib","stone","ti"],"place":"南城街道 · 鸿福路97号","cat":"公共文化","tag":"广场西侧的展陈空间","summary":"与东侧会议大厦隔广场相望。南面上部为横向展陈立面，首层入口退进，侧翼水平百叶和斜屋盖依照片分层建模。","limit":"没有把博物馆新馆特征移植到这里。净高、坡度以及后侧展厅进深未取得测绘数据。","ht":"约 31 m","coords":[113.7435313,23.0191771],"proof":"way/520278682","ref":"https://news.sina.com.cn/o/2005-08-04/10206610071s.shtml","ref2":"https://www.dgec.org.cn/libraryAffairs","aliases":"展览馆 东莞市展览馆 展馆","photos":[{"id":163470961,"title":"Dongguan Exhibition Hall (April 12, 2025).jpg","url":"https://commons.wikimedia.org/?curid=163470961","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2025-04-12","author":"茅野ふたば","w":960,"h":540,"aspect":"建筑外观"},{"id":146992681,"title":"DG 東莞 DongGuan 南城區 Nancheng 鴻福路 HongFu Road 東莞展覽館 DongGuan Exhibition Center March 2024 R12S 201.jpg","url":"https://commons.wikimedia.org/?curid=146992681","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-03-30","author":"Loo LaLa GDong 0392","w":960,"h":720,"aspect":"展厅内部"}],"swatches":[{"key":"ash","place":"展厅石材","values":["灰白花岗岩","b9b7ad",0.05,0.71,"stone"],"quad":"左上","mix":0.256,"repeat":4.68},{"key":"teal","place":"高窗","values":["蓝灰单元幕墙","35606a",0.52,0.078,"glass"],"quad":"右上","mix":0.095,"repeat":12.8},{"key":"mesh","place":"遮阳百叶","values":["银灰百叶","919e9d",0.64,0.218,"metal"],"quad":"左下","mix":0.155,"repeat":5.15},{"key":"ti","place":"雨棚","values":["钛锌灰板","818f96",0.77,0.218,"metal"],"quad":"右下","mix":0.155,"repeat":5.15}],"extra":[],"boards":{"study":{"id":"gen-img-1797781797-5426h9VpA3Li0M6ibugy","model":"bytedance-seed/seedream-5-5","file":"D07-study.jpg","size":[2048,1366],"reference":[163470961],"completed":"2026-12-20T15:50:55.529637+00:00","charged":0.043,"sha256":"cf483adb30f16627b4148e56344b4920e60caf5291bb650b8a228fef3f8ad830"},"material":{"id":"gen-img-1797781801-ZoeYjx971kWY1WT23wb4","model":"bytedance-seed/seedream-5-5","file":"D07-material.jpg","size":[2048,2048],"reference":[163470961],"completed":"2026-12-20T15:51:05.683622+00:00","charged":0.043,"sha256":"be3493303753027b981a4e524e1470642368981cdd7381d942685346b872a596"}},"caution":"推演中的展览横幅和文字不代表现场信息。主体保留入口退界和遮阳层。"},{"idx":8,"id":8,"name":"东莞科学技术博物馆","pos":[-375.03,-631.06],"objects":20,"faces":20860,"bounds":[[-52.778,63.405],[-65.03,52.136],[-0.28,32.186]],"components":["入口实体墙与玻璃门廊","台阶花坛 · 分组绿篱","基座","大挑檐 · 圆柱与网架","弧面科技展厅"],"mats":["ash","ice","sil","mesh","teal","chalk","bronze","privet","goldleaf","pine","burgundy","ti","pearl","rib"],"place":"南城街道 · 元美中路2号","cat":"公共文化","tag":"弧面外墙与台阶花坛","summary":"位于南广场西南端。按弧形平面、浅色金属水平分格、实体墙、上部圆柱和层叠花坛建立展厅与屋盖。","limit":"入口实拍为局部视角，另一张为馆内。未把内部球幕影院推断成外露玻璃球。屋盖弧度与基座为估计。","ht":"约 32 m","coords":[113.7413396,23.0123311],"proof":"way/1512889137","ref":"https://www.dgstm.org.cn/","ref2":"http://kpzg.people.com.cn/n1/2017/0605/c404389-29319083.html","aliases":"科学馆 科技馆 东莞市科学技术博物馆","photos":[{"id":147036155,"title":"DG 東莞 DongGuan 南城區 Nancheng 元美中路 2 YuanMei Middle Road 東莞市科學技術博物館 Dongguan Science and Technology Museum March 2024 R12S 500.jpg","url":"https://commons.wikimedia.org/?curid=147036155","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-03-30","author":"Loo LaLa GDong 0392","w":960,"h":720,"aspect":"入口侧立面"},{"id":147024814,"title":"DG 東莞 DongGuan 南城區 Nancheng 元美中路 2 YuanMei Middle Road 東莞市科學技術博物館 Dongguan Science and Technology Museum signs March 2024 R12S.jpg","url":"https://commons.wikimedia.org/?curid=147024814","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-03-30","author":"Loo LaLa GDong 0392","w":960,"h":720,"aspect":"室内入口"}],"swatches":[{"key":"ice","place":"弧面幕墙","values":["低铁玻璃","789da6",0.48,0.078,"glass"],"quad":"左上","mix":0.095,"repeat":12.8},{"key":"chalk","place":"入口饰板","values":["浅色陶板","e2e3db",0.06,0.57,"ceramic"],"quad":"右上","mix":0.196,"repeat":4.75},{"key":"sil","place":"挑檐柱列","values":["阳极氧化铝","b4c4c5",0.78,0.218,"metal"],"quad":"左下","mix":0.155,"repeat":5.15},{"key":"ash","place":"台阶","values":["灰白花岗岩","b9b7ad",0.05,0.71,"stone"],"quad":"右下","mix":0.256,"repeat":4.68}],"extra":[["东莞市科学技术局 · 下属单位","https://dgstb.dg.gov.cn/xxgk/zzjg/xsdw/content/post_2194185.html","元美中路2号，行政文化中心广场"]],"boards":{"study":{"id":"gen-img-1797781856-LEWp5gKDRbZfVFpPqCro","model":"bytedance-seed/seedream-5-5","file":"D08-study.jpg","size":[2048,1366],"reference":[147036155],"completed":"2026-12-20T15:51:48.776581+00:00","charged":0.043,"sha256":"b0dcab70b0000d9f49a53ef06ef5b9dc691d74fbf1aba2e9730660668a2ce133"},"material":{"id":"gen-img-1797781861-aobmaTJOi4lgq1c2z7ZJ","model":"bytedance-seed/seedream-5-5","file":"D08-material.jpg","size":[2048,2048],"reference":[147036155],"completed":"2026-12-20T15:52:05.338450+00:00","charged":0.043,"sha256":"3a4abdb567085c3fb633b074788a60f0a0e8b95e0f76f47a9f45eb8911de285d"}},"caution":"可核验外观主要来自入口侧立面。推演补出的屋顶、入口数量和楼层不作独立证据。"},{"idx":9,"id":9,"name":"东莞国际会展中心","pos":[974.1,-116.21],"objects":21,"faces":6117,"bounds":[[-130.056,130.056],[-118.976,118.01],[-0.242,31.641]],"components":["入口两侧 · 绿篱与铺装","基座","大跨展厅 · 玻璃外壳","改建入口 · 伞状雨棚","玻璃门厅","阶梯网架 · 出檐"],"mats":["slate","teal","dark","rib","mesh","sil","ti","pearl","ash","chalk","pine","privet","goldleaf","ice"],"place":"南城街道 · 鸿福路199号","cat":"改造建筑","tag":"现为东莞市民服务中心","summary":"原东莞国际会展中心经改扩建成为市民服务中心。保留大跨度展馆关系，按近年街面照片处理分级金属大檐、玻璃幕墙、横向百叶和伞状入口构件。","limit":"使用改建后的现址轮廓，旧会展馆与市民服务中心合为一处。原馆资料高 35.6 米，改造后为地上 3 层、局部 4 层。现状高度、网架深度与伞棚分布为推定。","ht":"约 32 m","coords":[113.7545075,23.0169561],"proof":"way/339312207","ref":"http://www.xingcenggroup.com/Project/content?ID=14","ref2":"http://pub.timedg.com/a/2023-10/09/AP65241251e4b06122d4c7f308.html","aliases":"市民服务中心 国际会展中心 展馆 旧会展中心","photos":[{"id":156693008,"title":"GD 廣東 Guangdong 東莞 Dongguan 東城區 DongCheng 市民服務中心 Citizen Service Center 鴻福路 Hengfu Road 東莞大道 Dongguan Avenue Dadao Blvd December 2024 R12S 02.jpg","url":"https://commons.wikimedia.org/?curid=156693008","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":720,"aspect":"主入口"},{"id":156693007,"title":"GD 廣東 Guangdong 東莞 Dongguan 東城區 DongCheng 市民服務中心 Citizen Service Center 鴻福路 Hengfu Road 東莞大道 Dongguan Avenue Dadao Blvd December 2024 R12S 01.jpg","url":"https://commons.wikimedia.org/?curid=156693007","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":720,"aspect":"街道界面"},{"id":156710358,"title":"GD 廣東 Guangdong 東莞 Dongguan 東城區 DongCheng 市民服務中心 Citizen Service Center 鴻福路 Hengfu Road 東莞大道 Dongguan Avenue Dadao Blvd December 2024 R12S 25.jpg","url":"https://commons.wikimedia.org/?curid=156710358","license":"CC0","rights":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","date":"2024-12-13","author":"TaiZiThee 832","w":960,"h":720,"aspect":"内廊"}],"swatches":[{"key":"pearl","place":"屋面板","values":["珍珠灰铝板","a5aaab",0.64,0.218,"metal"],"quad":"左上","mix":0.155,"repeat":5.15},{"key":"mesh","place":"外遮阳","values":["银灰百叶","919e9d",0.64,0.218,"metal"],"quad":"右上","mix":0.155,"repeat":5.15},{"key":"dark","place":"玻璃幕墙","values":["入口深色玻璃","1b3841",0.48,0.078,"glass"],"quad":"左下","mix":0.095,"repeat":12.8},{"key":"chalk","place":"入口伞棚","values":["浅色陶板","e2e3db",0.06,0.57,"ceramic"],"quad":"右下","mix":0.196,"repeat":4.75}],"extra":[["《既有大型公共建筑节能改造研究》","https://www.fx361.com/page/2022/1015/12852039.shtml","原馆高 35.6 m。改造后地上三层，局部四层"]],"boards":{"study":{"id":"gen-img-1797781915-S2ibLAJV1eHwk44kjS72","model":"bytedance-seed/seedream-5-5","file":"D09-study.jpg","size":[2048,1366],"reference":[156693008,156693007],"completed":"2026-12-20T15:52:55.979543+00:00","charged":0.051,"sha256":"5b3dbab33643dac046424f91c4fa5c0901a053ee0ceaa487be9d6a27d72ded28"},"material":{"id":"gen-img-1797781923-AL402LUWGDB5bBuL8zG6","model":"bytedance-seed/seedream-5-5","file":"D09-material.jpg","size":[2048,2048],"reference":[156693008],"completed":"2026-12-20T15:53:08.593557+00:00","charged":0.043,"sha256":"65ce5c9b0682659b0a4c7ef358b2b908d9e96372b31f70dba69a3d9db04788da"}},"caution":"参照改建后的门厅与伞棚。生成图中广场设施及标牌仅供构图对照。"},{"idx":10,"id":10,"name":"东莞可园","pos":[-660,2927],"objects":39,"faces":43041,"bounds":[[-27.305,26.461],[-23.898,26.056],[-3.98,17.513]],"components":["书斋与厅堂","古园 · 院墙及入口","庭院 · 花坛与曲径","水榭 · 连廊与院池","邀山阁 · 四层方阁"],"mats":["ash","white","tile","brick","sand","wood","umber","privet","bronze","dark","moss","stone","ink","ice","pond","slate","pine"],"place":"莞城街道 · 博厦社区可园路32号","cat":"岭南园林","tag":"可湖畔的清代庭园","summary":"古园约 2,204 平方米。以东南侧入园、西侧楼阁、北侧书斋、围合庭院和水榭组织空间，配以灰瓦、花窗与檐廊。","limit":"古园与北侧现代可园博物馆分开。按 OSM 园界、湖岸及照片拍摄点推定古园中心，内部院落、路径、池面和单体均为近似布局。","ht":"邀山阁约 17.45 m","coords":[113.7385582,23.0442937],"proof":"way/619355190，way/1463871904 与可园实拍定位交叉推定","ref":"https://www.prdculture.org.cn/ygawlzxw/wzwhycr/202512/2d9dd00e991b4722911c1a9358cab832.shtml","ref2":"https://www.openstreetmap.org/way/619355190","aliases":"可园 可园博物馆 邀山阁 古园","photos":[{"id":145020216,"title":"20160210 Keyuan, Dongguan 01.jpg","url":"https://commons.wikimedia.org/?curid=145020216","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2016-02-10","author":"Windmemories","w":960,"h":640,"aspect":"临水亭榭"},{"id":145020218,"title":"20160210 Keyuan, Dongguan 05.jpg","url":"https://commons.wikimedia.org/?curid=145020218","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2016-02-10","author":"Windmemories","w":960,"h":1440,"aspect":"阁楼"},{"id":145020222,"title":"20160210 Keyuan, Dongguan 03.jpg","url":"https://commons.wikimedia.org/?curid=145020222","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2016-02-10","author":"Windmemories","w":960,"h":640,"aspect":"院落俯视"},{"id":145020215,"title":"20160210 Keyuan, Dongguan 02.jpg","url":"https://commons.wikimedia.org/?curid=145020215","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2016-02-10","author":"Windmemories","w":960,"h":1440,"aspect":"屋脊与回廊"},{"id":77664321,"title":"可园 20190330 183749.jpg","url":"https://commons.wikimedia.org/?curid=77664321","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2019-03-30","author":"David290","w":960,"h":640,"aspect":"建筑外观"},{"id":4796364,"title":"Keyuan6.jpg","url":"https://commons.wikimedia.org/?curid=4796364","license":"CC BY-SA 3.0","rights":"https://creativecommons.org/licenses/by-sa/3.0","date":"","author":"Citibay","w":960,"h":624,"aspect":"湖岸"}],"swatches":[{"key":"brick","place":"青砖院墙","values":["岭南青砖","767974",0,0.84,"brick"],"quad":"左上","mix":0.34,"repeat":2.85},{"key":"tile","place":"灰瓦屋面","values":["灰瓦","394a4d",0.045,0.61,"tile"],"quad":"右上","mix":0.23,"repeat":2.6},{"key":"wood","place":"漆木廊柱","values":["朱漆木柱","813829",0.04,0.48,"wood"],"quad":"左下","mix":0.255,"repeat":2.4},{"key":"moss","place":"水榭亭顶及花窗装饰","values":["青绿琉璃瓦","335a51",0.12,0.35,"tile"],"quad":"右下","mix":0.23,"repeat":2.6}],"extra":[["东莞市可园博物馆 · 邀山阁","https://www.dgkeyuan.org/article/1326.html","庭院留空与压边布置，楼前曲廊关系"],["粤港澳文旅资讯网 · 东莞可园功能分区","https://www.prdculture.org.cn/ygawlzxw/wzwhycr/202312/5293c6af42aa4e58b2a8f9bd142aaa9b.shtml","入口接客、登高及临水厅堂的功能分区"],["东莞市可园博物馆 · 双清室","https://dgkeyuan.org/article/2033.html","双清室、可轩与曲池的相对关系，室内未建模"]],"boards":{"study":{"id":"gen-img-1797781977-N55wbbBSbXuDH3WDtFrV","model":"bytedance-seed/seedream-5-5","file":"D10-study.jpg","size":[2048,1366],"reference":[145020222,145020216],"completed":"2026-12-20T15:53:45.846559+00:00","charged":0.051,"sha256":"5e19ef8eb4d5860b03f330ccb2c50372daf13cead5fb562c68bcdfc43ac6c3bb"},"material":{"id":"gen-img-1797781983-2zo0sFqFCJkoR5Nd6okl","model":"bytedance-seed/seedream-5-5","file":"D10-material.jpg","size":[2048,2048],"reference":[145020222],"completed":"2026-12-20T15:53:56.812898+00:00","charged":0.043,"sha256":"2b97d4381cd26390ead6c853c95ab5c7dd438aee325da3f6e7559712ee441e11"}},"caution":"院内建筑依实拍及园林资料组织。推演中的水岸、开间和亭台位置不作平面图使用。"},{"idx":11,"id":11,"name":"迎恩门城楼","pos":[35.02,2986.13],"objects":18,"faces":15394,"bounds":[[-12.504,12.504],[-18.008,18.008],[-0.26,13.752]],"components":["城台 · 三座贯通券门","朱柱梁架和白石栏","石匾与城台两侧绿篱","重檐歇山 · 琉璃瓦"],"mats":["sand","mar","slate","ash","pine","privet","bronze","white","wood","ink","lantern","stone","moss","umber","tile"],"place":"莞城街道 · 西正路","cat":"历史遗存","tag":"莞城西城楼","summary":"沿西正路一带旧城街巷落位。红砂岩城台采用中央大券和两座小券，城楼以朱柱、栏板和重檐歇山绿瓦组成。","limit":"采用现存形制。台基平面依据 OSM，券洞宽高、斗拱和瓦垄为实拍比例推定，未作修缮级复原。","ht":"约 13.8 m","coords":[113.7453418,23.0448249],"proof":"way/520439670","ref":"https://www.dg.gov.cn/zjdz/whdz/gjww/content/post_3432100.html","ref2":"https://www.openstreetmap.org/way/520439670","aliases":"西城楼 迎恩门 莞城 城门","photos":[{"id":77664281,"title":"迎恩门城楼 20190330 173302.jpg","url":"https://commons.wikimedia.org/?curid=77664281","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2019-03-30","author":"David290","w":960,"h":640,"aspect":"建筑外观"},{"id":93390644,"title":"东莞迎恩门城楼 2020-08-20.jpg","url":"https://commons.wikimedia.org/?curid=93390644","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2020-08-20","author":"David290","w":960,"h":720,"aspect":"建筑外观"},{"id":46167858,"title":"Nightscape of Ying'en Men.jpg","url":"https://commons.wikimedia.org/?curid=46167858","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2016-01-07","author":"Lin Jianna（林剑娜）","w":960,"h":960,"aspect":"夜间街景"},{"id":77664297,"title":"迎恩门城楼 3.jpg","url":"https://commons.wikimedia.org/?curid=77664297","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2019-03-30","author":"David290","w":960,"h":640,"aspect":"券洞细节"}],"swatches":[{"key":"sand","place":"红砂岩券台","values":["红砂岩","9d5344",0.02,0.79,"brick"],"quad":"左上","mix":0.34,"repeat":2.85},{"key":"moss","place":"琉璃瓦","values":["青绿琉璃瓦","335a51",0.12,0.35,"tile"],"quad":"右上","mix":0.23,"repeat":2.6},{"key":"wood","place":"朱漆柱","values":["朱漆木柱","813829",0.04,0.48,"wood"],"quad":"左下","mix":0.255,"repeat":2.4},{"key":"white","place":"栏板","values":["石灰抹面","dedbc9",0.02,0.83,"stone"],"quad":"右下","mix":0.256,"repeat":4.68}],"extra":[],"boards":{"study":{"id":"gen-img-1797782028-Bk1x8zxFMnfBTEorcrE6","model":"bytedance-seed/seedream-5-5","file":"D11-study.jpg","size":[2048,1366],"reference":[77664281,93390644],"completed":"2026-12-20T15:54:33.314909+00:00","charged":0.051,"sha256":"9b201874fbab70cf9e4ab04991e5efbdfb597047f74e9c97cec884b8e7be9a43"},"material":{"id":"gen-img-1797782032-keFSM6YYPNb7VDCDFaiy","model":"bytedance-seed/seedream-5-5","file":"D11-material.jpg","size":[2048,2048],"reference":[77664281],"completed":"2026-12-20T15:54:49.786903+00:00","charged":0.043,"sha256":"8810c79d5218a724c990559d24ca9bf4346089bdf0aab46a4892fd4b1e1b7a44"}},"caution":"三券洞和重檐以实拍为准。生成画面中的门洞细节、街景与文字未直接沿用。"},{"idx":12,"id":12,"name":"金鳌洲塔","pos":[-1400.96,2587.62],"objects":87,"faces":25115,"bounds":[[-6.086,6.086],[-6.086,6.086],[-0.23,52.96]],"components":["塔刹 · 覆盆与九级相轮","第 1 层 · 砖身与平座","第 1 层 · 菱角牙砖与腰檐","第 2 层 · 砖身与平座","第 2 层 · 菱角牙砖与腰檐","第 3 层 · 砖身与平座","第 3 层 · 菱角牙砖与腰檐","第 4 层 · 砖身与平座","第 4 层 · 菱角牙砖与腰檐","第 5 层 · 砖身与平座","第 5 层 · 菱角牙砖与腰檐","第 6 层 · 砖身与平座","第 6 层 · 菱角牙砖与腰檐","第 7 层 · 砖身与平座","第 7 层 · 菱角牙砖与腰檐","第 8 层 · 砖身与平座","第 8 层 · 菱角牙砖与腰檐","第 9 层 · 砖身与平座","第 9 层 · 菱角牙砖与腰檐","红砂岩塔基"],"mats":["sand","ash","white","mar","ink","umber","wood","stone","tile","moss","iron","bronze"],"place":"万江街道 · 金泰社区，万江桥畔","cat":"历史遗存","tag":"八角九层楼阁式砖塔","summary":"按广东省文物局公开记录采用 52.96 米通高，首层直径 10.9 米。八面塔身逐层收分，腰檐模拟叠涩菱角牙砖，木栏上方设覆盆、相轮与塔刹。","limit":"高度与部分旧资料的 49 米、50.96 米不同。仅找到一张许可明确的塔下近景。层间比例、塔顶小构件和岸边铺地为估计。","ht":"52.96 m","coords":[113.7313263,23.041245],"proof":"node/5073171689","ref":"https://www.prdculture.org.cn/ygawlzxw/wzwhycr/202512/02c1a7246baf42c79e3d6ea67bf09652.shtml","ref2":"https://mzj.dg.gov.cn/attachment/0/361/361645/4438589.pdf#page=23","aliases":"金鳌洲 金鳌洲塔 金鳌塔 万江 塔","photos":[{"id":77127157,"title":"Dongguan Jin'aozhou Pagoda 2019.02.13 14-21-38.jpg","url":"https://commons.wikimedia.org/?curid=77127157","license":"CC BY-SA 4.0","rights":"https://creativecommons.org/licenses/by-sa/4.0","date":"2019-02-13","author":"David290","w":960,"h":1280,"aspect":"塔下仰视"}],"swatches":[{"key":"sand","place":"红砂岩基座","values":["红砂岩","9d5344",0.02,0.79,"brick"],"quad":"左上","mix":0.34,"repeat":2.85},{"key":"white","place":"石灰面层","values":["石灰抹面","dedbc9",0.02,0.83,"stone"],"quad":"右上","mix":0.256,"repeat":2.44},{"key":"wood","place":"木栏杆","values":["朱漆木柱","813829",0.04,0.48,"wood"],"quad":"左下","mix":0.255,"repeat":2.4},{"key":"iron","place":"铸铁塔刹","values":["铸铁","403e39",0.75,0.218,"metal"],"quad":"右下","mix":0.155,"repeat":5.15}],"extra":[],"boards":{"study":{"id":"gen-img-1797782079-f0RNJD2rOgejqcaZ8F9U","model":"bytedance-seed/seedream-5-5","file":"D12-study.jpg","size":[2048,2048],"reference":[77127157],"completed":"2026-12-20T15:55:31.575653+00:00","charged":0.043,"sha256":"1c2cb85d3e8049d5c9c67ea99c81e78f11e6a8b87c84177a6095108e683da033"},"material":{"id":"gen-img-1797782083-2lNihXZepzTSxToGAapD","model":"bytedance-seed/seedream-5-5","file":"D12-material.jpg","size":[2048,2048],"reference":[77127157],"completed":"2026-12-20T15:55:49.347510+00:00","charged":0.043,"sha256":"e62fdc75230c008925f5feb29d0a6e2449eb48add46a65cb3c8de7582392492c"}},"caution":"生成图的基座、檐层和塔刹不能用于计层。采用公开文物记录的八角九层，52.96 米。"}]</script>
+<script type="application/json" id="palette">{"az":["深蓝镀膜玻璃","21536b",0.53,0.078,"glass"],"ice":["低铁玻璃","789da6",0.48,0.078,"glass"],"teal":["蓝灰单元幕墙","35606a",0.52,0.078,"glass"],"dark":["入口深色玻璃","1b3841",0.48,0.078,"glass"],"sil":["阳极氧化铝","b4c4c5",0.78,0.218,"metal"],"ti":["钛锌灰板","818f96",0.77,0.218,"metal"],"rib":["浅银金属肋","d2d8d7",0.69,0.218,"metal"],"bronze":["香槟金属","b59665",0.71,0.218,"metal"],"ash":["灰白花岗岩","b9b7ad",0.05,0.71,"stone"],"stone":["浅米洞石","d3cbb9",0.04,0.75,"stone"],"chalk":["浅色陶板","e2e3db",0.06,0.57,"ceramic"],"slate":["深灰板岩","555f61",0.04,0.81,"stone"],"sand":["红砂岩","9d5344",0.02,0.79,"brick"],"mar":["铜红陶板","9a4c3c",0.08,0.6,"ceramic"],"pearl":["珍珠灰铝板","a5aaab",0.64,0.218,"metal"],"mesh":["银灰百叶","919e9d",0.64,0.218,"metal"],"brick":["岭南青砖","767974",0,0.84,"brick"],"wood":["朱漆木柱","813829",0.04,0.48,"wood"],"umber":["深褐木作","49342b",0.04,0.69,"wood"],"moss":["青绿琉璃瓦","335a51",0.12,0.35,"tile"],"tile":["灰瓦","394a4d",0.045,0.61,"tile"],"iron":["铸铁","403e39",0.75,0.218,"metal"],"white":["石灰抹面","dedbc9",0.02,0.83,"stone"],"ink":["檐下阴影","293337",0.16,0.58,"dark"],"glow":["暖白灯具","ffe3aa",0.02,0.31,"lighting"],"gilt":["金黄饰面","ffe05c",0.18,0.45,"ceramic"],"lantern":["朱红灯体","bb3824",0.15,0.45,"ceramic"],"pond":["院池水面","397b75",0.48,0.078,"glass"],"pine":["庭院灌木","365a43",0,0.91,"plant"],"privet":["小叶绿篱","6c853d",0,0.96,"plant"],"goldleaf":["金叶灌木","919047",0,0.94,"plant"],"burgundy":["红花檵木","6b494a",0,0.94,"plant"]}</script>
+<script type="application/json" id="presets">[{"name":"莞水滨岸与中心城区全景","eye":[-2930,3695,440],"aim":[222,25,9],"fov":24},{"name":"黄旗山南望中心城区","eye":[2542,-89,199],"aim":[516,-323,92],"fov":41},{"name":"民盈·国贸中心与南城中心区同框","eye":[2044,-1419,401],"aim":[921,-130,110],"fov":39},{"name":"万江滨水与金鳌洲塔江景","eye":[-1620,2691,83],"aim":[-1280,2490,33],"fov":38}]</script>
+<script src="assets/viewer-1c918b91a6be486572bd.js" defer></script>
+</body></html>
