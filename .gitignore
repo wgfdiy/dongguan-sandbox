@@ -1,0 +1,11 @@
+/dist/
+/node_modules/
+/check/
+/edited-manifest.json
+*.blend*
+*.mp4
+*.zip
+*.log
+.env*
+__pycache__/
+*.pyc

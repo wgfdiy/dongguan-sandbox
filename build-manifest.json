@@ -1,0 +1,926 @@
+{
+  "entry": "src/main.js",
+  "shell": "src/shell.html",
+  "out": "dist/dongguan-sandbox.html",
+  "assets": [
+    {
+      "id": "ofl",
+      "file": "raw/Noto-SC-OFL.txt",
+      "mode": "text"
+    },
+    {
+      "id": "mit",
+      "file": "资料/许可/ThreeJS-MIT.txt",
+      "mode": "text"
+    },
+    {
+      "id": "park",
+      "file": "data/park.json",
+      "mode": "json"
+    },
+    {
+      "id": "cards",
+      "file": "data/cards.json",
+      "mode": "json"
+    },
+    {
+      "id": "palette",
+      "file": "data/pal.json",
+      "mode": "json"
+    },
+    {
+      "id": "presets",
+      "file": "data/presets.json",
+      "mode": "json"
+    },
+    {
+      "id": "bank-shade",
+      "file": "assets/banks.buf",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "set-buildings",
+      "file": "data/buildings.json",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "set-proto",
+      "file": "data/proto.json",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "set-treesall",
+      "file": "data/treesall.json",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "set-base",
+      "file": "data/base.json",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "set-transit",
+      "file": "data/transit.json",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "set-motion",
+      "file": "data/motion.json",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-asphalt",
+      "file": "data/asphalt.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-balcony",
+      "file": "data/balcony.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-banks",
+      "file": "data/banks.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-bedrock",
+      "file": "data/bedrock.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-beds",
+      "file": "data/beds.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-curb",
+      "file": "data/curb.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-dash",
+      "file": "data/dash.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-detail",
+      "file": "data/detail.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-edge",
+      "file": "data/edge.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-ground",
+      "file": "data/ground.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-guard",
+      "file": "data/guard.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-lawn",
+      "file": "data/lawn.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-median",
+      "file": "data/median.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-officeCrown",
+      "file": "data/officeCrown.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-parapet",
+      "file": "data/parapet.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-pavement",
+      "file": "data/pavement.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-peakGold",
+      "file": "data/peakGold.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-peakPavilion",
+      "file": "data/peakPavilion.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-peakRail",
+      "file": "data/peakRail.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-peakRed",
+      "file": "data/peakRed.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-peakRoof",
+      "file": "data/peakRoof.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-peakStone",
+      "file": "data/peakStone.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-peakTile",
+      "file": "data/peakTile.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-pier",
+      "file": "data/pier.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-promenade",
+      "file": "data/promenade.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-river",
+      "file": "data/river.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-road",
+      "file": "data/road.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-roof",
+      "file": "data/roof.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-sills",
+      "file": "data/sills.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-skirt",
+      "file": "data/skirt.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-span",
+      "file": "data/span.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-sports",
+      "file": "data/sports.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-square",
+      "file": "data/square.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-track",
+      "file": "data/track.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-units",
+      "file": "data/units.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-walk",
+      "file": "data/walk.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-zebra",
+      "file": "data/zebra.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "model-1",
+      "file": "assets/d01.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-2",
+      "file": "assets/d02.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-3",
+      "file": "assets/d03.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-4",
+      "file": "assets/d04.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-5",
+      "file": "assets/d05.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-6",
+      "file": "assets/d06.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-7",
+      "file": "assets/d07.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-8",
+      "file": "assets/d08.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-9",
+      "file": "assets/d09.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-10",
+      "file": "assets/d10.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-11",
+      "file": "assets/d11.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "model-12",
+      "file": "assets/d12.glb",
+      "mode": "gzip-base64",
+      "check": "glb"
+    },
+    {
+      "id": "sat",
+      "file": "assets/sat.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "contact",
+      "file": "assets/contact.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "pools",
+      "file": "assets/pools.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "wshadow",
+      "file": "assets/wshadow.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "leaf0",
+      "file": "assets/leaf0.png",
+      "mode": "base64",
+      "check": "png"
+    },
+    {
+      "id": "leaf1",
+      "file": "assets/leaf1.png",
+      "mode": "base64",
+      "check": "png"
+    },
+    {
+      "id": "leaf2",
+      "file": "assets/leaf2.png",
+      "mode": "base64",
+      "check": "png"
+    },
+    {
+      "id": "leaf3",
+      "file": "assets/leaf3.png",
+      "mode": "base64",
+      "check": "png"
+    },
+    {
+      "id": "study-1",
+      "file": "boards/D01-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-1",
+      "file": "boards/D01-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-2",
+      "file": "boards/D02-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-2",
+      "file": "boards/D02-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-3",
+      "file": "boards/D03-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-3",
+      "file": "boards/D03-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-4",
+      "file": "boards/D04-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-4",
+      "file": "boards/D04-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-5",
+      "file": "boards/D05-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-5",
+      "file": "boards/D05-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-6",
+      "file": "boards/D06-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-6",
+      "file": "boards/D06-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-7",
+      "file": "boards/D07-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-7",
+      "file": "boards/D07-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-8",
+      "file": "boards/D08-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-8",
+      "file": "boards/D08-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-9",
+      "file": "boards/D09-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-9",
+      "file": "boards/D09-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-10",
+      "file": "boards/D10-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-10",
+      "file": "boards/D10-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-11",
+      "file": "boards/D11-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-11",
+      "file": "boards/D11-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "study-12",
+      "file": "boards/D12-study.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "material-12",
+      "file": "boards/D12-material.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-93642383",
+      "file": "raw/commons-photo/93642383.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-93642382",
+      "file": "raw/commons-photo/93642382.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-159629417",
+      "file": "raw/commons-photo/159629417.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-98983270",
+      "file": "raw/commons-photo/98983270.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-136632529",
+      "file": "raw/commons-photo/136632529.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-194403657",
+      "file": "raw/commons-photo/194403657.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-121764958",
+      "file": "raw/commons-photo/121764958.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-115808081",
+      "file": "raw/commons-photo/115808081.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-159629525",
+      "file": "raw/commons-photo/159629525.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-182524853",
+      "file": "raw/commons-photo/182524853.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-46465652",
+      "file": "raw/commons-photo/46465652.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-46005938",
+      "file": "raw/commons-photo/46005938.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-87854917",
+      "file": "raw/commons-photo/87854917.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-80590633",
+      "file": "raw/commons-photo/80590633.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-163470951",
+      "file": "raw/commons-photo/163470951.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-163470948",
+      "file": "raw/commons-photo/163470948.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-163470956",
+      "file": "raw/commons-photo/163470956.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-156692857",
+      "file": "raw/commons-photo/156692857.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-156667671",
+      "file": "raw/commons-photo/156667671.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-163470966",
+      "file": "raw/commons-photo/163470966.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-137004523",
+      "file": "raw/commons-photo/137004523.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-147036678",
+      "file": "raw/commons-photo/147036678.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-156667280",
+      "file": "raw/commons-photo/156667280.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-163470960",
+      "file": "raw/commons-photo/163470960.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-156691718",
+      "file": "raw/commons-photo/156691718.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-156691720",
+      "file": "raw/commons-photo/156691720.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-163470961",
+      "file": "raw/commons-photo/163470961.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-146992681",
+      "file": "raw/commons-photo/146992681.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-147036155",
+      "file": "raw/commons-photo/147036155.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-147024814",
+      "file": "raw/commons-photo/147024814.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-156693008",
+      "file": "raw/commons-photo/156693008.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-156693007",
+      "file": "raw/commons-photo/156693007.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-156710358",
+      "file": "raw/commons-photo/156710358.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-145020216",
+      "file": "raw/commons-photo/145020216.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-145020218",
+      "file": "raw/commons-photo/145020218.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-145020222",
+      "file": "raw/commons-photo/145020222.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-145020215",
+      "file": "raw/commons-photo/145020215.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-77664321",
+      "file": "raw/commons-photo/77664321.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-4796364",
+      "file": "raw/commons-photo/4796364.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-77664281",
+      "file": "raw/commons-photo/77664281.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-93390644",
+      "file": "raw/commons-photo/93390644.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-46167858",
+      "file": "raw/commons-photo/46167858.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-77664297",
+      "file": "raw/commons-photo/77664297.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "photo-77127157",
+      "file": "raw/commons-photo/77127157.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-ash",
+      "file": "assets/s-ash.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-az",
+      "file": "assets/s-az.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-brick",
+      "file": "assets/s-brick.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-bronze",
+      "file": "assets/s-bronze.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-chalk",
+      "file": "assets/s-chalk.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-dark",
+      "file": "assets/s-dark.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-ice",
+      "file": "assets/s-ice.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-iron",
+      "file": "assets/s-iron.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-mar",
+      "file": "assets/s-mar.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-mesh",
+      "file": "assets/s-mesh.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-moss",
+      "file": "assets/s-moss.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-pearl",
+      "file": "assets/s-pearl.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-rib",
+      "file": "assets/s-rib.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-sand",
+      "file": "assets/s-sand.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-sil",
+      "file": "assets/s-sil.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-stone",
+      "file": "assets/s-stone.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-teal",
+      "file": "assets/s-teal.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-ti",
+      "file": "assets/s-ti.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-tile",
+      "file": "assets/s-tile.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-white",
+      "file": "assets/s-white.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "swatch-wood",
+      "file": "assets/s-wood.jpg",
+      "mode": "base64",
+      "check": "jpg"
+    },
+    {
+      "id": "layer-streetwalk",
+      "file": "data/streetwalk.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-streetlawn",
+      "file": "data/streetlawn.mesh",
+      "mode": "gzip-base64"
+    },
+    {
+      "id": "layer-streetside",
+      "file": "data/streetside.mesh",
+      "mode": "gzip-base64"
+    }
+  ]
+}

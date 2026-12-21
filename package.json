@@ -1,0 +1,21 @@
+{
+  "name": "dongguan-city-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-offline-html.cjs --config build-manifest.json",
+    "build:edited": "node scripts/build-offline-html.cjs --config edited-manifest.json",
+    "offline": "node scripts/offline.cjs build-manifest.json",
+    "offline:edited": "node scripts/offline.cjs edited-manifest.json",
+    "verify": "node checks/compare.cjs",
+    "micro": "node checks/micro.cjs",
+    "interact": "node checks/interact.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}
